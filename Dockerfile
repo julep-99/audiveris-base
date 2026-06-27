@@ -5,7 +5,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Java 25 via Eclipse Temurin (supports Audiveris 5.10.2 which requires Java 25)
 RUN apt-get update && apt-get install -y wget apt-transport-https gnupg && \
     wget -qO - https://packages.adoptium.net/artifactory/api/gpg/key/public | gpg --dearmor -o /usr/share/keyrings/adoptium.gpg && \
-    echo "deb [signed-by=/usr/share/keyrings/adoptium.gpg] https://packages.adoptium.net/artifactory/deb jammy main" \
+    echo "deb [signed-by=/usr/share/keyrings/adoptium.gpg] https://packages.adoptium.net/artifactory/deb noble main" \
         > /etc/apt/sources.list.d/adoptium.list && \
     apt-get update && apt-get install -y temurin-25-jdk git && \
     rm -rf /var/lib/apt/lists/*
